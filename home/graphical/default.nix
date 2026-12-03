@@ -32,6 +32,8 @@
     blockbench
     design
     libresprite
+    musescore
+    audacity
 
     # Development
     godot
