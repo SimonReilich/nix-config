@@ -87,11 +87,11 @@
     "completions": {
       "flake": false,
       "locked": {
-        "lastModified": 1796773764,
-        "narHash": "sha256-SPQWghPOBbSpKEJmN3SdusgWrckw1bJlmfPBww1vHl0=",
+        "lastModified": 1797240589,
+        "narHash": "sha256-A3Un7rG7bgui/RO+JLfeYudClXFvp/vI22lPWEk7GYU=",
         "owner": "zsh-users",
         "repo": "zsh-completions",
-        "rev": "cd09686037aaaaf5fa13f820d69461f98fa7b6fe",
+        "rev": "496e684ffa1bc6bb7f89aada79943a40f10b2a00",
         "type": "github"
       },
       "original": {
@@ -123,11 +123,11 @@
       },
       "locked": {
         "dir": "pkgs/firefox-addons",
-        "lastModified": 1797134568,
-        "narHash": "sha256-i7zO6hN3swZklCRCvxp8K/9gv2D9z2B6BHQpLGxfb1E=",
+        "lastModified": 1797739376,
+        "narHash": "sha256-QwazafgYx7lbhNtMmQ8E4KlnTMiY3/GpHqTXFRnU/WI=",
         "ref": "refs/heads/master",
-        "rev": "beae93fd403c8fd10112d146c628315bc29c385d",
-        "revCount": 5097,
+        "rev": "b3a48abcd61ca9689b2244c589015cf301c2d5d0",
+        "revCount": 5111,
         "type": "git",
         "url": "https://gitlab.com/rycee/nur-expressions"
       },
@@ -248,11 +248,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797138132,
-        "narHash": "sha256-Pxvay1c8AFqkWxksNkV3MF1vt8HlNSbP+hqBeVnub4U=",
+        "lastModified": 1797701612,
+        "narHash": "sha256-vsrt3LMW0FZYh1oYJD2IWq3IHsS3ec9Js1DhaBrWd3U=",
         "owner": "nix-community",
         "repo": "home-manager",
-        "rev": "e07373d2912055ee814b53067971ab098ac153d6",
+        "rev": "3c830b3ed879d0919da958ec9f3e30ab54e736bc",
         "type": "github"
       },
       "original": {
@@ -334,11 +334,11 @@
     },
     "nixpkgs_2": {
       "locked": {
-        "lastModified": 1796840808,
-        "narHash": "sha256-CiN1yJeCXmymj87irCF6TEvUCqZU7dRwN0C91bQ5t/Y=",
+        "lastModified": 1797460341,
+        "narHash": "sha256-NxW4dvb9hbBje56jymYsBWiG0ychvcbDJknuLDnO7zE=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "a349d4b3ce421fa2a68b233bf13609665ebf0884",
+        "rev": "23bf3288d87fd6d46b0f2ef6e7050b770839f5d6",
         "type": "github"
       },
       "original": {
@@ -380,11 +380,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797155631,
-        "narHash": "sha256-hVi581d5iWNvcFNwAvNPSwwd695q4FlCRqPSHNZieCs=",
+        "lastModified": 1797730820,
+        "narHash": "sha256-tGA60RTQyG2DE6v3IG8LUrPLj08yPOnMDnkxAE4qouM=",
         "owner": "SimonReilich",
         "repo": "Obsidian-Plugin-Flake",
-        "rev": "44e767fa94cd2ecf875f7ba544ac5324e96e5cdd",
+        "rev": "def789442ff864a87743ed2822e9c13719549a98",
         "type": "github"
       },
       "original": {
@@ -400,11 +400,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797155868,
-        "narHash": "sha256-AKR12qLCx4vmlvh6+FrRqyF8N4dqYiPO6zCEAfzwBRk=",
+        "lastModified": 1797731250,
+        "narHash": "sha256-zrC/dRuAs548WTP9rThQnG7y4LKTC07vJpT3lCTO2LM=",
         "owner": "simonreilich",
         "repo": "pandoralauncher-flake-wrapper",
-        "rev": "d58c4e64deebfa963cdee18210cf78fdf74bb6f8",
+        "rev": "ff3ed4ee1b231234f8185a816d86ca8be4396888",
         "type": "github"
       },
       "original": {
@@ -420,11 +420,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797155939,
-        "narHash": "sha256-WRo3UeoCXDoc6S6Poo+G1QVxx96k/SAW+VGx4A+QlxY=",
+        "lastModified": 1797731248,
+        "narHash": "sha256-Vs9cVqLsqwlNB48/IB6iX1XdWerOyQuxc0pZ/SHnJ5g=",
         "owner": "SimonReilich",
         "repo": "PopProtoSim-Neo",
-        "rev": "59e266ddcac1ce50ad4de86dbcc44c046997c0c2",
+        "rev": "6ad215d53a1f945a3f15d0883736e1f90a0a48ea",
         "type": "github"
       },
       "original": {
@@ -669,11 +669,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797154187,
-        "narHash": "sha256-BVqW90mJ2M/7y20ESBygzsmrlbCDmlXAe2D9tbREAAI=",
+        "lastModified": 1797731597,
+        "narHash": "sha256-Y8I+0CK30+qMQf6cTrmoZf6ibBicKwTOfHiwmMUbx1k=",
         "owner": "0xc000022070",
         "repo": "zen-browser-flake",
-        "rev": "93f08282261c237741f0e05127123e88e8c09443",
+        "rev": "7f20ff3dfab3ff8ef4099cb401e565aba728c790",
         "type": "github"
       },
       "original": {
@@ -690,11 +690,11 @@
         "syntax-highlighting": "syntax-highlighting"
       },
       "locked": {
-        "lastModified": 1797155525,
-        "narHash": "sha256-uC7Exth8kFy2V3hkUjRwYnEv5ADjIoBNWN94I9j3G9E=",
+        "lastModified": 1797730558,
+        "narHash": "sha256-Je4E3uonRSKsqSWbqeeq0AhiKRpG3XYCG3K4nbo0iZ8=",
         "owner": "SimonReilich",
         "repo": "Zsh-Plugin-Flake",
-        "rev": "859fa9fc36323f1e514b4baeab2c595103059b31",
+        "rev": "bc1f298a2decc567566bf51f535dbf1276f88311",
         "type": "github"
       },
       "original": {
