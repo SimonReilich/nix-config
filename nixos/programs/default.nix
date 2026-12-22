@@ -17,5 +17,6 @@
     jless
     bat
     devenv
+    cachix
   ];
 }

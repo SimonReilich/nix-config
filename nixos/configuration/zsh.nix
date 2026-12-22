@@ -93,7 +93,6 @@ in
           ls = "ls --color";
           update = "(cd /home/simonr/Documents/Infra/nix-config && git add * && sudo nixos-rebuild switch --flake /home/simonr/Documents/Infra/nix-config && sudo nix-collect-garbage --delete-older-than 7d)";
           pull-update = "(cd /home/simonr/Documents/Infra/nix-config && git add * && git pull && sudo nixos-rebuild switch --flake /home/simonr/Documents/Infra/nix-config && sudo nix-collect-garbage --delete-older-than 7d)";
-          n8n = "zen-beta localhost:5678 & ssh -L 5678:localhost:5678 vps";
         };
 
         histSize = 10000;

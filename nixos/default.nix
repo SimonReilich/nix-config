@@ -50,6 +50,12 @@ in
         "nix-command"
         "flakes"
       ];
+      extra-substituters = [
+        "https://nix-simonreilich.cachix.org"
+      ];
+      extra-trusted-public-keys = [
+        "simonreilich.cachix.org-1:idm+gxt7ER9J335sRqM0TuR2ERNfMHFrZmasdqhG0BE="
+      ];
     };
 
     nixpkgs.config.permittedInsecurePackages = [
