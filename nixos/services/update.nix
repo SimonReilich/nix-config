@@ -26,25 +26,37 @@ in
       systemd.timers.weekly-git-pull-rebuild = {
         description = "Weekly Git Pull and NixOS Rebuild";
         wantedBy = [ "timers.target" ];
-        partOf = [ "weekly-git-pull-rebuild.service" ];
         timerConfig = {
-          OnCalendar = "Sun *-*-* 06:00:00";
+          OnCalendar = "Sun *-*-* 23:00:00";
           Persistent = true;
         };
       };
 
       systemd.services.weekly-git-pull-rebuild = {
         description = "Pull Git Repository and Rebuild NixOS";
-        wantedBy = [ "multi-user.target" ];
+        after = [ "network-online.target" ];
+        wants = [ "network-online.target" ];
+        restartIfChanged = false;
+        stopIfChanged = false;
+        path = [
+          config.nix.package
+          pkgs.coreutils
+          pkgs.git
+          pkgs.nixos-rebuild
+          pkgs.openssh
+          pkgs.systemd
+        ];
         serviceConfig = {
           Type = "oneshot";
-          ExecStart = ''
-            ${pkgs.git}/bin/git pull
-            ${pkgs.nixos-rebuild}/bin/nixos-rebuild switch --flake /root/nix-config#server
-          '';
           User = "root";
           WorkingDirectory = "/root/nix-config";
+          Environment = [ "HOME=/root" ];
         };
+        script = ''
+          set -euo pipefail
+          git pull --ff-only
+          nixos-rebuild switch --flake /root/nix-config#server
+        '';
       };
     }
   ]);
