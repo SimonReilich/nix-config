@@ -1,0 +1,55 @@
+name: "Build & cache NixOS hosts"
+
+on:
+  workflow_run:
+    workflows: ["nix flake update"]
+    types: [completed]
+  workflow_dispatch:
+
+jobs:
+  build:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        host: [desktop, tablet, server]
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Checkout update branch if present
+        if: github.event_name == 'workflow_run'
+        run: |
+          if git ls-remote --exit-code --heads origin update_flake_lock_action >/dev/null 2>&1; then
+            git fetch origin update_flake_lock_action
+            git checkout FETCH_HEAD
+          fi
+
+      - name: Free disk space
+        uses: jlumbroso/free-disk-space@main
+        with:
+          tool-cache: false
+          android: true
+          dotnet: true
+          haskell: true
+          large-packages: true
+
+      - uses: DeterminateSystems/determinate-nix-action@v3
+
+      - name: Configure Nix Access Tokens
+        env:
+          GH_ACCESS_TOKEN: ${{ secrets.GH_PAT }}
+          GITLAB_ACCESS_TOKEN: ${{ secrets.GITLAB_ACCESS_TOKEN }}
+        run: |
+          mkdir -p ~/.config/nix
+          printf 'access-tokens = github.com=%s gitlab.com=%s\n' "$GH_ACCESS_TOKEN" "$GITLAB_ACCESS_TOKEN" >> ~/.config/nix/nix.conf
+
+      - uses: cachix/cachix-action@v18
+        with:
+          name: simonreilich
+          authToken: ${{ secrets.CACHIX_AUTH_TOKEN }}
+
+      - name: Build host
+        run: nix build --no-link ".#nixosConfigurations.${{ matrix.host }}.config.system.build.toplevel"
