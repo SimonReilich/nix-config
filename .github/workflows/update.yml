@@ -10,6 +10,9 @@ jobs:
     permissions:
       contents: write
       pull-requests: write
+    outputs:
+      pull-request-number: ${{ steps.flake_update.outputs.pull-request-number }}
+      pull-request-url: ${{ steps.flake_update.outputs.pull-request-url }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -34,10 +37,27 @@ jobs:
             dependencies
             automated
 
+  build:
+    needs: nix-flake-update
+    if: needs.nix-flake-update.outputs.pull-request-number != ''
+    permissions:
+      contents: read
+    uses: ./.github/workflows/build.yml
+    with:
+      pr-number: ${{ needs.nix-flake-update.outputs.pull-request-number }}
+    secrets: inherit
+
+  enable-auto-merge:
+    needs: [nix-flake-update, build]
+    permissions:
+      contents: write
+      pull-requests: write
+    runs-on: ubuntu-latest
+    steps:
       - name: Enable auto-merge
-        if: steps.flake_update.outputs.pull-request-number != ''
         env:
           GH_TOKEN: ${{ secrets.GH_PAT }}
+          PR_URL: ${{ needs.nix-flake-update.outputs.pull-request-url }}
         run: |
-          gh pr merge --auto --squash "${{ steps.flake_update.outputs.pull-request-url }}"
+          gh pr merge --auto --squash "$PR_URL"
           

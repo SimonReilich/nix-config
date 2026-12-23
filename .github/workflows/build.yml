@@ -1,14 +1,17 @@
 name: "Build & cache NixOS hosts"
 
 on:
-  workflow_run:
-    workflows: ["nix flake update"]
-    types: [completed]
+  workflow_call:
+    inputs:
+      pr-number:
+        description: "Pull request number to build (builds default branch if empty)"
+        required: false
+        type: string
+        default: ""
   workflow_dispatch:
 
 jobs:
   build:
-    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -19,13 +22,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Checkout update branch if present
-        if: github.event_name == 'workflow_run'
+      - name: Checkout PR head if specified
+        if: inputs.pr-number != ''
+        env:
+          PR_NUMBER: ${{ inputs.pr-number }}
         run: |
-          if git ls-remote --exit-code --heads origin update_flake_lock_action >/dev/null 2>&1; then
-            git fetch origin update_flake_lock_action
-            git checkout FETCH_HEAD
-          fi
+          git fetch origin "refs/pull/${PR_NUMBER}/head"
+          git checkout FETCH_HEAD
 
       - name: Free disk space
         uses: jlumbroso/free-disk-space@main
