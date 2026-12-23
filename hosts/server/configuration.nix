@@ -1,27 +1,77 @@
-{ pkgs, modulesPath, ... }:
+{ pkgs, modulesPath, lib, ... }:
 {
   imports = [
     ../../nixos
     ../../secrets
-    ./hardware.nix
+
+    # virtio_scsi/virtio_blk etc. in the initrd so the image boots on Proxmox.
+    "${modulesPath}/profiles/qemu-guest.nix"
   ];
 
-  # This value determines the NixOS release from which the default
-  # settings for stateful data, like file locations and database versions
-  # on your system were taken. It‘s perfectly fine and recommended to leave
-  # this value at the release version of the first install of this system.
-  # Before changing this value read the documentation for this option
-  # (e.g. man configuration.nix or on https://nixos.org/nixos/options.html).
-  system.stateVersion = "25.05"; # Did you read the comment?
+  # BIOS/SeaBIOS GRUB on the single legacy (MBR) disk. `device` is the VPS disk (scsi0),
+  # used when the customer runs nixos-rebuild; image.nix overrides it for the build VM.
+  boot.loader.grub.enable = true;
+  boot.loader.grub.device = "/dev/sda";
+  boot.loader.grub.efiSupport = false;
+  boot.loader.timeout = 1;
 
-  secrets.keyFile = true;
+  # Root is the single labelled partition make-disk-image creates; grow it to the
+  # provisioned disk size on first boot (Hostinger plans resize the disk).
+  fileSystems."/" = {
+    device = "/dev/disk/by-label/nixos";
+    fsType = "ext4";
+    autoResize = true;
+  };
+  boot.growPartition = true;
 
-  # SSH
+  # Serial console for Proxmox serial0 + memory hotplug, mirroring GRUB_CMDLINE_LINUX
+  # in the other templates.
+  boot.kernelParams = [ "console=tty0" "console=ttyS0,115200" "earlyprintk=ttyS0,115200" "consoleblank=0" "memhp_default_state=online" ];
+
+  # QEMU guest agent: how Proxmox/hVPS talk to the VM (udev-started qemu-guest-agent.service).
+  services.qemuGuest.enable = true;
+
+  # Provisioning via the Proxmox cloud-init drive (ide2), same as every other template.
+  # Proxmox exposes config through the NoCloud datasource; pin it (NixOS ships no default).
+  services.cloud-init.enable = true;
+  services.cloud-init.network.enable = true;
+  services.cloud-init.settings.datasource_list = [ "NoCloud" "ConfigDrive" ];
+  # The keys-to-console module's helper (write-ssh-key-fingerprints) isn't shipped in NixOS's
+  # cloud-init package, so it errors and downgrades cloud-init to "degraded done" (exit 2).
+  # It only prints host-key fingerprints to the console — disable it for a clean exit 0.
+  services.cloud-init.settings.ssh.emit_keys_to_console = false;
+  # cloud-init owns IP assignment, so DHCP must be off (otherwise it races cloud-init).
+  networking.useDHCP = lib.mkForce false;
+
+  # hVPS drives provisioning by running bare-name commands (sh, cloud-init, chpasswd, ...)
+  # through the guest agent, which resolves them on the *agent's* PATH. NixOS gives services a
+  # minimal PATH and keeps `sh` only in /bin, so point the agent at the full system environment
+  # (setuid wrappers + system path + /bin for sh). Without this, provisioning fails with e.g.
+  # "cloud-init: No such file or directory" or "sh: No such file or directory".
+  # cloud-init (provisioning CLI) plus the common tools the Debian/Ubuntu templates ship and
+  # that hVPS verification invokes by bare name (e.g. `dig` for a DNS check).
+  environment.systemPackages = with pkgs; [
+    cloud-init
+    dnsutils   # dig, nslookup, host
+    nettools   # ifconfig, netstat, route (net-tools parity)
+    curl
+    wget
+    nano
+  ];
+  systemd.services.qemu-guest-agent.environment.PATH =
+    lib.mkForce "/run/wrappers/bin:/run/current-system/sw/bin:/bin";
+
   services.openssh.enable = true;
+  services.openssh.settings.PermitRootLogin = lib.mkDefault "yes";
+
   users.users.root.openssh.authorizedKeys.keys = [
     "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIF5CsQlVSAIkJbk+8jj0sppxijKw02U7K21eVTNv36D7 simon.reilich137@gmail.com"
     "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIF/9Vh3mp1SoF9xzbR8BrLaSZEjx26envKfvbLYU/OO9 simon.reilich137@gmail.com"
   ];
+
+  system.stateVersion = "26.05";
+
+  secrets.keyFile = true;
 
   programs.cooling.enable = false;
 
