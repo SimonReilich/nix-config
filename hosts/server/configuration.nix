@@ -57,6 +57,7 @@
     curl
     wget
     nano
+    ghostty.terminfo
   ];
   systemd.services.qemu-guest-agent.environment.PATH =
     lib.mkForce "/run/wrappers/bin:/run/current-system/sw/bin:/bin";
