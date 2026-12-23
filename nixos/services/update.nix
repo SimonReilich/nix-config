@@ -56,6 +56,7 @@ in
           set -euo pipefail
           git pull --ff-only
           nixos-rebuild switch --flake /root/nix-config#server
+          nix-collect-garbage --delete-older-than 7d
         '';
       };
     }
