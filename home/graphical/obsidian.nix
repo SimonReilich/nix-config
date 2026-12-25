@@ -352,11 +352,6 @@
                 "folder" = "Studium/Bachelor Physik/Theoretische Physik IV A";
                 "template" = "Vorlagen/Studium/Bachelor Physik/TP4-A Vorlage.md";
               }
-
-              {
-                "folder" = "Studium/Bachelor Physik/Vorkurs Mathematik";
-                "template" = "Vorlagen/Studium/Bachelor Physik/Vorkurs Vorlage.md";
-              }
             ];
             "enable_file_templates" = false;
             "file_templates" = [ ];
