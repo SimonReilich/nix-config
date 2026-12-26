@@ -33,4 +33,18 @@
       yaml = true;
     };
   };
+
+  terminal.mitos = {
+    enable = lib.mkDefault true;
+    languages = {
+      json = true;
+      julia = true;
+      latex = true;
+      markdown = true;
+      nix = true;
+      rust = true;
+      toml = true;
+      yaml = true;
+    };
+  };
 }

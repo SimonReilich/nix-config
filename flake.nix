@@ -67,6 +67,11 @@
       url = "github:productiontype/Newsreader";
       flake = false;
     };
+
+    mitos = {
+      url = "github:mitos-editor/mitos";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs =

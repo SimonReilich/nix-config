@@ -4,6 +4,7 @@
   imports = [
     ./fastfetch.nix
     ./helix.nix
+    ./mitos.nix
     ./prompt.nix
   ];
 

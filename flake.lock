@@ -284,6 +284,26 @@
         "type": "github"
       }
     },
+    "mitos": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1798239162,
+        "narHash": "sha256-8SgWBXjuZX2StJKrTVO73N3ieyvJWz/0RSbaYsX3EVg=",
+        "owner": "mitos-editor",
+        "repo": "mitos",
+        "rev": "a9f5b55e70b119b5cab50f220782c2f19cb49d3f",
+        "type": "github"
+      },
+      "original": {
+        "owner": "mitos-editor",
+        "repo": "mitos",
+        "type": "github"
+      }
+    },
     "newsreader-font": {
       "flake": false,
       "locked": {
@@ -460,6 +480,7 @@
         "firefox-addons": "firefox-addons",
         "home-manager": "home-manager",
         "lanzaboote": "lanzaboote",
+        "mitos": "mitos",
         "newsreader-font": "newsreader-font",
         "nixos-hardware": "nixos-hardware",
         "nixpkgs": "nixpkgs_2",
