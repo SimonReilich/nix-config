@@ -16,7 +16,6 @@
     fzf
     jless
     bat
-    devenv
     cachix
   ];
 }
