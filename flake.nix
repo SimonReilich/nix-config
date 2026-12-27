@@ -84,12 +84,23 @@
       stylix,
       ...
     }@inputs:
+    let
+      nixCompatibilityOverlay = final: prev: {
+        nix = prev.nixVersions.nix_2_36;
+        nixVersions = prev.nixVersions // {
+          stable = prev.nixVersions.nix_2_36;
+          nix_2_35 = prev.nixVersions.nix_2_36;
+          nixComponents_2_35 = prev.nixVersions.nixComponents_2_36;
+        };
+      };
+    in
     {
       nixosConfigurations = {
         desktop = nixpkgs.lib.nixosSystem {
           system = "x86_64-linux";
           specialArgs = { inherit inputs; };
           modules = [
+            { nixpkgs.overlays = [ nixCompatibilityOverlay ]; }
             ./hosts/desktop/configuration.nix
             home-manager.nixosModules.home-manager
             {
@@ -107,6 +118,7 @@
           system = "x86_64-linux";
           specialArgs = { inherit inputs; };
           modules = [
+            { nixpkgs.overlays = [ nixCompatibilityOverlay ]; }
             ./hosts/tablet/configuration.nix
             nixos-hardware.nixosModules.microsoft-surface-pro-intel
             home-manager.nixosModules.home-manager
@@ -140,6 +152,7 @@
           system = "x86_64-linux";
           specialArgs = { inherit inputs; };
           modules = [
+            { nixpkgs.overlays = [ nixCompatibilityOverlay ]; }
             ./hosts/server/configuration.nix
             stylix.nixosModules.stylix
           ];
