@@ -24,8 +24,8 @@ in
   config = mkIf (!config.system.headless && cfg.enable) (mkMerge [
     {
       environment.systemPackages = with pkgs; [
-        coolercontrol.coolercontrold
-        coolercontrol.coolercontrol-gui
+        coolercontrold
+        coolercontrol-gui
       ];
 
       programs.coolercontrol.enable = true;
